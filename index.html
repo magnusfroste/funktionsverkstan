@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Funktionsverkstan – linjära funktioner, lutning och tillväxt</title>
+  <meta name="description" content="Utmaning i matte för åk 7–9: räta linjens ekvation y = kx + m, lutning, grafer i vardagen, anpassa en linje till data, linjär mot exponentiell tillväxt och ett smakprov på andragradsfunktioner.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#2a3f7a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Funktionsverkstan</h1>
+      <p class="lead">Linjära funktioner, lutning och tillväxt – för dig som vill mer än vanliga uppgifter. Varje station börjar med en modell att utforska och klättrar sedan från åk 7-nivå till <b>Kluring</b>.</p>
+      <div class="stations">
+        <button class="station" data-go="linje" type="button"><svg class="ico" viewBox="0 0 64 48" fill="none" stroke="#2a3f7a" stroke-linecap="round" aria-hidden="true"><path d="M6 40 L58 6" stroke-width="5"/><circle cx="23" cy="29" r="4" fill="#c4530f" stroke="none"/></svg><b>Räta linjen</b><small>y = kx + m, lutning och skärning</small><em class="reach" id="reach-linje"></em><i id="star-linje"></i></button>
+        <button class="station" data-go="takt" type="button"><svg class="ico" viewBox="0 0 64 48" fill="none" stroke="#2a3f7a" stroke-linecap="round" aria-hidden="true"><path d="M6 42 L20 30 L32 30 L52 8 L60 6" stroke-width="5"/></svg><b>Grafer i vardagen</b><small>sträcka, tid, fart och kostnad</small><em class="reach" id="reach-takt"></em><i id="star-takt"></i></button>
+        <button class="station" data-go="data" type="button"><svg class="ico" viewBox="0 0 64 48" fill="none" stroke="#2a3f7a" stroke-linecap="round" aria-hidden="true"><path d="M6 40 L60 10" stroke-width="3" stroke-dasharray="5 4"/><g fill="#2a3f7a" stroke="none"><circle cx="10" cy="34" r="3.6"/><circle cx="20" cy="33" r="3.6"/><circle cx="29" cy="24" r="3.6"/><circle cx="39" cy="22" r="3.6"/><circle cx="48" cy="14" r="3.6"/><circle cx="57" cy="13" r="3.6"/></g></svg><b>Linjen i datan</b><small>anpassa en linje till mätningar</small><em class="reach" id="reach-data"></em><i id="star-data"></i></button>
+        <button class="station" data-go="tillvaxt" type="button"><svg class="ico" viewBox="0 0 64 48" fill="none" stroke="#2a3f7a" stroke-linecap="round" aria-hidden="true"><path d="M6 40 L60 24" stroke-width="4"/><path d="M6 42 C30 40 46 32 58 4" stroke="#c4530f" stroke-width="4"/></svg><b>Linjärt eller exponentiellt</b><small>plus lika mycket eller gånger lika mycket</small><em class="reach" id="reach-tillvaxt"></em><i id="star-tillvaxt"></i></button>
+        <button class="station" data-go="parabel" type="button"><svg class="ico" viewBox="0 0 64 48" fill="none" stroke="#2a3f7a" stroke-linecap="round" aria-hidden="true"><path d="M10 4 C18 46 46 46 54 4" stroke-width="5"/><path d="M32 4 V44" stroke-width="2" stroke-dasharray="4 4" stroke="#9b3b84"/></svg><b>Parabeln</b><small>ett smakprov på andragradsfunktioner</small><em class="reach" id="reach-parabel"></em><i id="star-parabel"></i></button>
+        <button class="station" data-go="quiz" type="button"><svg class="ico" viewBox="0 0 64 48" fill="none" stroke="#2a3f7a" stroke-linecap="round" aria-hidden="true"><path d="M32 4 L39 18 L55 20 L43 31 L46 46 L32 38 L18 46 L21 31 L9 20 L25 18 Z" stroke-width="3.5" stroke-linejoin="round"/></svg><b>Blandad utmaning</b><small>åtta uppgifter från alla stationer</small><em class="reach" id="reach-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <div class="row homefoot">
+        <button class="ghost" data-go="info" type="button">För läraren</button>
+        <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+      </div>
+    </section>
+
+    <!-- The stations: app.js builds the inside of each (level, progress, the task and the model) -->
+    <section class="screen st" id="linje" hidden data-title="Räta linjen"></section>
+    <section class="screen st" id="takt" hidden data-title="Grafer i vardagen"></section>
+    <section class="screen st" id="data" hidden data-title="Linjen i datan"></section>
+    <section class="screen st" id="tillvaxt" hidden data-title="Linjärt eller exponentiellt"></section>
+    <section class="screen st" id="parabel" hidden data-title="Parabeln"></section>
+    <section class="screen st nomodel" id="quiz" hidden data-title="Blandad utmaning"></section>
+
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card infocard">
+        <p><b>Funktionsverkstan</b> är för elever i åk 7–9 som tycker att de vanliga uppgifterna är för lätta. Varje station har en levande graf att utforska först – reglage och punkter att dra – och sedan sex uppgifter som klättrar från Nivå 1 (åk 7) via Nivå 2 (åk 8) och Nivå 3 (åk 9) till <b>Kluring</b> (en försmak av gymnasiet). Två missar ger en lättare uppgift; ledtrådar finns i tre steg, och den som klarar sig utan ledtrådar får en extra stjärna. Uppgifter märkta <b>Utmaning</b> går att lösa på flera sätt – med tabell, graf eller ekvation.</p>
+        <h3>Det här tränar appen (Lgr22, matematik 7–9)</h3>
+        <ul class="lgr">
+          <li><b>MA.7-9.5.4</b> Räta linjens ekvation och förändringstakt. Användning av räta linjens ekvation för att beskriva samband. <span>– k och m, lutning ur graf och två punkter, nollställe, skärningspunkt, parallella och vinkelräta linjer.</span></li>
+          <li><b>MA.7-9.5.5</b> Funktioner och hur de används för att beskriva samband och förändring samt undersöka förändringstakt. Hur funktioner uttrycks i form av grafer, tabeller och funktionsuttryck. <span>– sträcka–tid-grafer, fart, kostnadsfunktioner, tabeller och ett smakprov på andragradsfunktioner.</span></li>
+          <li><b>MA.7-9.5.3</b> Procent och förändringsfaktor för att uttrycka förändring samt beräkningar med procent i vardagliga situationer och inom olika ämnesområden. <span>– förändringsfaktor, ränta på ränta, fördubblingstid och linjär mot exponentiell tillväxt.</span></li>
+          <li><b>MA.7-9.4.3</b> Tabeller, diagram och grafer samt hur de tolkas och används för att beskriva resultat av egna och andras undersökningar, såväl med som utan digitala verktyg. <span>– punktdiagram, att anpassa en linje till mätningar och att hitta en felaktig mätning.</span></li>
+          <li><b>MA.7-9.6.3</b> Enkla matematiska modeller och hur de kan användas i olika situationer. <span>– när en linjär modell håller, när den inte gör det, och prognoser utanför mätningarna.</span></li>
+        </ul>
+        <h3>Så kan du använda den i en lektion</h3>
+        <ol>
+          <li>Visa en modell på tavlan (till exempel Räta linjen eller Linjärt eller exponentiellt) och låt klassen förutsäga vad som händer innan ni drar i reglaget.</li>
+          <li>Eleverna arbetar i par med en station i 10–15 minuter; den som når Kluring förklarar sin lösning för en annan grupp.</li>
+          <li>Avsluta med en Utmaning, till exempel när två abonnemang kostar lika mycket, och jämför vägarna: tabell, graf och ekvation.</li>
+        </ol>
+        <p class="fine">Mätningarna i stationen Linjen i datan är påhittade men rimliga. Inget konto, ingen reklam. Stjärnor, nivåer och ljudval sparas bara på enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
