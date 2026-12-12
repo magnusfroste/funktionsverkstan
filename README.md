@@ -1,11 +1,39 @@
 # Funktionsverkstan
 
-En utmaningsapp i matematik för åk 7–9, för elever som vill mer än vanliga uppgifter: linjära funktioner
-y = kx + m, lutning och skärning, grafer i vardagen, att anpassa en linje till mätningar, linjär mot
-exponentiell tillväxt och ett smakprov på andragradsfunktioner. Byggd på Skolappars startmall med stationer
-(`core.js` är motorn, innehållet ligger i `app.js`). Ren HTML, CSS och JavaScript, inget byggsteg.
+Utmaning i matte för åk 7–9: linjära funktioner, räta linjens ekvation y = kx + m, lutning, grafer och exponentiell tillväxt – för dig som vill mer.
+
+![Funktionsverkstan](https://www.skolappar.org/images/09d02898c763051f52d7409431f95c1f.png)
+
+**Spela:** https://funktionsverkstan.skolappar.org · **På Skolappar:** [skolappar.org/app/funktionsverkstan](https://www.skolappar.org/app/funktionsverkstan) · öppen källkod (MIT)
+
+## Om appen
+
+Funktionsverkstan är en klurig matteapp för dig i åk 7–9 som vill ha en utmaning med funktioner, inte fler rutinuppgifter. Varje station börjar med en levande graf där du drar i reglage eller punkter och förutsäger vad som händer: räta linjen y = kx + m med lutning och skärning, grafer i vardagen med fart och kostnad, att anpassa en linje till mätningar, linjär mot exponentiell tillväxt med förändringsfaktor och ränta på ränta, och ett smakprov på andragradsfunktioner och parabler. Sedan klättrar uppgifterna från åk 7-nivå till Kluring (gymnasiet), med ledtrådar i tre steg, en förklaring av varför efter varje svar, och Utmaningar som går att lösa med tabell, graf eller ekvation. Appen tränar räta linjens ekvation och förändringstakt, funktioner som grafer, tabeller och uttryck, procentuell förändring och enkla matematiska modeller enligt Lgr22. Ingen inloggning, ingen reklam, inga timers.
+
+## Läroplanen
+
+Funktionsverkstan följer Lgr22 och tränar det här centrala innehållet:
+
+- **Matematik, åk 7–9 – Sannolikhet och statistik:** Tabeller, diagram och grafer samt hur de tolkas och används för att beskriva resultat av egna och andras undersökningar, såväl med som utan digitala verktyg. (MA.7-9.4.3)
+- **Matematik, åk 7–9 – Samband och förändring:** Procent och förändringsfaktor för att uttrycka förändring samt beräkningar med procent i vardagliga situationer och inom olika ämnesområden. (MA.7-9.5.3)
+- **Matematik, åk 7–9 – Samband och förändring:** Räta linjens ekvation och förändringstakt. Användning av räta linjens ekvation för att beskriva samband. (MA.7-9.5.4)
+- **Matematik, åk 7–9 – Samband och förändring:** Funktioner och hur de används för att beskriva samband och förändring samt undersöka förändringstakt. Hur funktioner uttrycks i form av grafer, tabeller och funktionsuttryck. (MA.7-9.5.5)
+- **Matematik, åk 7–9 – Problemlösning:** Enkla matematiska modeller och hur de kan användas i olika situationer. (MA.7-9.6.3)
+
+## Om Skolappar
+
+Funktionsverkstan är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Funktionsverkstan körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
 
 ## Stationer
+
 Varje station börjar med en levande graf att utforska (reglage eller handtag att dra) och en fråga att
 förutsäga, och sedan sex uppgifter som klättrar från Nivå 1 (åk 7) till **Kluring** (gymnasiet).
 Ledtrådar i tre steg (knuff, metod, ett steg), förklaring efter varje svar, felsvar kommer tillbaka som
@@ -19,16 +47,18 @@ efter fyra rätt i rad. Uppgifter märkta *Utmaning* går att lösa på flera s�
 5. **Parabeln** – symmetrilinje, vändpunkt, nollställen, kastbana och största area.
 6. **Blandad utmaning** – åtta uppgifter från alla stationer.
 
-## Lgr22 (matematik 7–9)
-- **MA.7-9.5.4** Räta linjens ekvation och förändringstakt. Användning av räta linjens ekvation för att beskriva samband.
-- **MA.7-9.5.5** Funktioner och hur de används för att beskriva samband och förändring samt undersöka förändringstakt. Hur funktioner uttrycks i form av grafer, tabeller och funktionsuttryck.
-- **MA.7-9.5.3** Procent och förändringsfaktor för att uttrycka förändring samt beräkningar med procent i vardagliga situationer och inom olika ämnesområden.
-- **MA.7-9.4.3** Tabeller, diagram och grafer samt hur de tolkas och används för att beskriva resultat av egna och andras undersökningar, såväl med som utan digitala verktyg.
-- **MA.7-9.6.3** Enkla matematiska modeller och hur de kan användas i olika situationer.
-
-Samma id står i `curriculum.json` och i appens lärarvy.
-
 ## Integritet
+
 Inget konto, ingen reklam, inga anrop utanför appen förutom Skolappars kodsnutt (`kotten.js`).
 Stjärnor, nivåer och ljudval sparas bara på enheten. Ingen talsyntes. Mätningarna i stationen
 Linjen i datan är påhittade men rimliga.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
